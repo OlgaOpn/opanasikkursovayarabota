@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BizFlow — система автоматизации учёта клиентов и заявок компании">
+  <title>BizFlow — учёт заявок и клиентов</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="root">
+    <div class="boot">
+      <div class="boot__box">
+        <p>Загрузка…</p>
+        <p class="boot__hint">Если надпись не исчезает, приложение открыто не через сервер.<br>
+          Запустите <code>python run.py</code> и откройте <b>http://127.0.0.1:5000</b></p>
+      </div>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <noscript>Для работы приложения необходимо включить JavaScript.</noscript>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

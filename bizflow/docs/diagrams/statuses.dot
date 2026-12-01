@@ -1,0 +1,20 @@
+digraph S {
+  graph [rankdir=LR, fontname="DejaVu Sans", dpi=200, bgcolor=white];
+  node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled"];
+  edge [fontname="DejaVu Sans", fontsize=9];
+  start [shape=circle, label="", width=0.2, style=filled, fillcolor=black];
+  new [label="Новая\n(new)", fillcolor="#e8eeff"];
+  in_progress [label="В работе\n(in_progress)", fillcolor="#fff2dc"];
+  waiting [label="Ожидание\n(waiting)", fillcolor="#f1e9ff"];
+  done [label="Выполнена\n(done)", fillcolor="#e1f6eb"];
+  cancelled [label="Отменена\n(cancelled)", fillcolor="#eef0f4"];
+  start -> new [label="создание\n(менеджер)"];
+  new -> in_progress [label="взять в работу"];
+  new -> cancelled;
+  in_progress -> waiting [label="ожидание\nзапчастей/клиента"];
+  waiting -> in_progress;
+  in_progress -> done [label="выполнено"];
+  in_progress -> cancelled; waiting -> cancelled;
+  done -> in_progress [label="возобновить\n(только менеджер)", style=dashed];
+  cancelled -> new [label="восстановить", style=dashed];
+}

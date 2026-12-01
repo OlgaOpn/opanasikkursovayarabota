@@ -1,0 +1,24 @@
+digraph A {
+  graph [rankdir=TB, fontname="DejaVu Sans", dpi=200, nodesep=0.4, ranksep=0.6, bgcolor=white];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3ff", color="#1f5eff"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#444444"];
+  subgraph cluster_client { label="Клиент (браузер)"; style="rounded,dashed"; color="#888888"; fontname="DejaVu Sans";
+    ui [label="SPA: index.html\nHTML5 + CSS3 + ES-модули"];
+    router [label="router.js\n(History API)"];
+    views [label="views/*.js\n(экраны)"];
+    api [label="api.js\n(Fetch API, AJAX)"];
+    store [label="store.js\n(JWT в sessionStorage)"];
+    ui -> router -> views -> api; api -> store [style=dashed, arrowhead=none];
+  }
+  subgraph cluster_server { label="Сервер (Python 3 + Flask)"; style="rounded,dashed"; color="#888888"; fontname="DejaVu Sans";
+    flask [label="Flask app\n(create_app)"];
+    sec [label="security.py\nJWT, RBAC, хеширование,\nCSP, rate limit"];
+    bp [label="Blueprints REST API\nauth, users, clients,\nservices, orders, stats"];
+    val [label="validators.py\nвалидация"];
+    dbm [label="db.py\nмиграции, подключение"];
+    flask -> sec -> bp -> val; bp -> dbm;
+  }
+  db [label="SQLite\n(файл БД, WAL)", shape=cylinder, fillcolor="#fff6e0", color="#c77700"];
+  api -> flask [label="HTTP + JSON\nAuthorization: Bearer", color="#1f5eff", penwidth=1.6];
+  dbm -> db [label="SQL\n(параметризованные запросы)"];
+}

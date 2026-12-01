@@ -1,0 +1,82 @@
+digraph ER {
+  graph [rankdir=LR, fontname="DejaVu Sans", nodesep=0.5, ranksep=0.9, dpi=200, bgcolor=white];
+  node  [shape=plain, fontname="DejaVu Sans", fontsize=10];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowhead=crow, arrowtail=tee, dir=both];
+
+  roles [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1f5eff"><font color="white"><b>roles</b></font></td></tr>
+    <tr><td align="left" port="id"><b>PK</b> id INTEGER</td></tr>
+    <tr><td align="left">code TEXT UNIQUE</td></tr>
+    <tr><td align="left">name TEXT</td></tr></table>>];
+
+  users [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1f5eff"><font color="white"><b>users</b></font></td></tr>
+    <tr><td align="left" port="id"><b>PK</b> id INTEGER</td></tr>
+    <tr><td align="left">email TEXT UNIQUE</td></tr>
+    <tr><td align="left">password_hash TEXT</td></tr>
+    <tr><td align="left">full_name TEXT</td></tr>
+    <tr><td align="left">phone TEXT</td></tr>
+    <tr><td align="left" port="role"><b>FK</b> role_id → roles</td></tr>
+    <tr><td align="left">is_active INTEGER</td></tr>
+    <tr><td align="left">created_at TEXT</td></tr></table>>];
+
+  clients [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1f5eff"><font color="white"><b>clients</b></font></td></tr>
+    <tr><td align="left" port="id"><b>PK</b> id INTEGER</td></tr>
+    <tr><td align="left">name TEXT</td></tr>
+    <tr><td align="left">client_type TEXT</td></tr>
+    <tr><td align="left">inn TEXT UNIQUE</td></tr>
+    <tr><td align="left">phone, email, address</td></tr>
+    <tr><td align="left">note TEXT</td></tr>
+    <tr><td align="left" port="cb"><b>FK</b> created_by → users</td></tr>
+    <tr><td align="left">created_at TEXT</td></tr></table>>];
+
+  services [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1f5eff"><font color="white"><b>services</b></font></td></tr>
+    <tr><td align="left" port="id"><b>PK</b> id INTEGER</td></tr>
+    <tr><td align="left">name TEXT UNIQUE</td></tr>
+    <tr><td align="left">price REAL</td></tr>
+    <tr><td align="left">unit TEXT</td></tr>
+    <tr><td align="left">is_active INTEGER</td></tr></table>>];
+
+  orders [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1f5eff"><font color="white"><b>orders</b></font></td></tr>
+    <tr><td align="left" port="id"><b>PK</b> id INTEGER</td></tr>
+    <tr><td align="left">number TEXT UNIQUE</td></tr>
+    <tr><td align="left" port="client"><b>FK</b> client_id → clients</td></tr>
+    <tr><td align="left" port="assignee"><b>FK</b> assignee_id → users</td></tr>
+    <tr><td align="left">title, description</td></tr>
+    <tr><td align="left">status TEXT</td></tr>
+    <tr><td align="left">priority TEXT</td></tr>
+    <tr><td align="left">due_date TEXT</td></tr>
+    <tr><td align="left" port="cb"><b>FK</b> created_by → users</td></tr>
+    <tr><td align="left">created_at, updated_at</td></tr></table>>];
+
+  order_items [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1f5eff"><font color="white"><b>order_items</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id INTEGER</td></tr>
+    <tr><td align="left" port="order"><b>FK</b> order_id → orders</td></tr>
+    <tr><td align="left" port="service"><b>FK</b> service_id → services</td></tr>
+    <tr><td align="left">quantity INTEGER</td></tr>
+    <tr><td align="left">unit_price REAL</td></tr></table>>];
+
+  order_history [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1f5eff"><font color="white"><b>order_history</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id INTEGER</td></tr>
+    <tr><td align="left" port="order"><b>FK</b> order_id → orders</td></tr>
+    <tr><td align="left" port="user"><b>FK</b> user_id → users</td></tr>
+    <tr><td align="left">action TEXT</td></tr>
+    <tr><td align="left">old_status, new_status</td></tr>
+    <tr><td align="left">comment TEXT</td></tr>
+    <tr><td align="left">created_at TEXT</td></tr></table>>];
+
+  roles:id -> users:role [label="1 : N"];
+  users:id -> clients:cb [label="1 : N"];
+  users:id -> orders:assignee [label="1 : N\nисполнитель"];
+  users:id -> orders:cb [label="1 : N\nавтор"];
+  clients:id -> orders:client [label="1 : N"];
+  orders:id -> order_items:order [label="1 : N"];
+  services:id -> order_items:service [label="1 : N"];
+  orders:id -> order_history:order [label="1 : N"];
+  users:id -> order_history:user [label="1 : N"];
+}

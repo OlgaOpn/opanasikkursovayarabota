@@ -1,0 +1,16 @@
+digraph U {
+  graph [rankdir=LR, fontname="DejaVu Sans", dpi=200, nodesep=0.25, bgcolor=white];
+  node [fontname="DejaVu Sans", fontsize=10];
+  edge [arrowhead=none, color="#555555"];
+  guest [label="Гость", shape=box, style="rounded,filled", fillcolor="#f3f3f3"];
+  employee [label="Сотрудник", shape=box, style="rounded,filled", fillcolor="#e1f6eb"];
+  manager [label="Менеджер", shape=box, style="rounded,filled", fillcolor="#fff2dc"];
+  admin [label="Администратор", shape=box, style="rounded,filled", fillcolor="#e8eeff"];
+  node [shape=ellipse, style=filled, fillcolor="#ffffff", color="#1f5eff"];
+  u1 [label="Регистрация / вход"]; u2 [label="Просмотр своих заявок,\nсмена статуса, комментарии"];
+  u3 [label="Просмотр клиентов и услуг"]; u4 [label="CRUD клиентов"]; u5 [label="Создание и изменение заявок,\nназначение исполнителя"];
+  u6 [label="Просмотр всех заявок,\nфильтры, статистика"]; u7 [label="Управление пользователями\nи ролями"]; u8 [label="Управление прайс-листом"];
+  u9 [label="Удаление заявок"];
+  guest -> u1; employee -> u2; employee -> u3; manager -> u3; manager -> u4; manager -> u5; manager -> u6; manager -> u2;
+  admin -> u4; admin -> u5; admin -> u6; admin -> u7; admin -> u8; admin -> u9;
+}
